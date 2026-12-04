@@ -1,0 +1,49 @@
+[
+  {
+    "prompt_inputs": {
+      "current_role": "Senior Software Engineer",
+      "current_company": "TechStartup India Pvt Ltd",
+      "Current_salary": "\u20b918,00,000",
+      "Expected_salary": "\u20b928,00,000"
+    },
+    "solution_criteria": [
+      "Provides specific salary negotiation tactics applicable to Fortune 500 tech companies in India",
+      "Includes industry-standard compensation benchmarks for mid-level IT professionals in the Indian tech sector",
+      "Outlines a structured plan for transitioning from startup to larger company with actionable steps",
+      "Addresses skill valuation and how to leverage current experience to justify the \u20b910 lakh salary increase"
+    ],
+    "task_description": "Generate a plan to increase the annual salary of an employee in India by changining the company",
+    "scenario": "Testing with a mid-level IT professional transitioning from a startup to a Fortune 500 company, including specific salary negotiation tactics, skill valuation, and industry-standard compensation benchmarks for the Indian tech sector"
+  },
+  {
+    "prompt_inputs": {
+      "current_role": "Operations Coordinator",
+      "current_company": "ABC Financial Services Ltd.",
+      "Current_salary": "\u20b94,50,000 per annum",
+      "Expected_salary": "\u20b96,50,000 per annum"
+    },
+    "solution_criteria": [
+      "Identifies specific companies and roles in operations/finance sector where salary jump from \u20b94.5L to \u20b96.5L is achievable",
+      "Includes job market research insights and timing strategy (best seasons to switch, notice period planning)",
+      "Provides role repositioning tactics to make the candidate competitive for higher-paying positions",
+      "Outlines actionable steps with realistic salary negotiation approach for the target salary"
+    ],
+    "task_description": "Generate a plan to increase the annual salary of an employee in India by changining the company",
+    "scenario": "Testing with an entry-level employee in a non-tech sector (e.g., operations, finance) who wants to switch companies to accelerate salary growth, including job market research, timing considerations, and role repositioning strategies"
+  },
+  {
+    "prompt_inputs": {
+      "current_role": "Senior Software Engineer",
+      "current_company": "Tech Solutions Ltd (Bangalore)",
+      "Current_salary": "\u20b918,00,000 per annum",
+      "Expected_salary": "\u20b928,00,000 per annum"
+    },
+    "solution_criteria": [
+      "Identifies salary increment strategy through company relocation (e.g., Bangalore to Mumbai or tier-2 to tier-1 city) with specific percentage increase targets",
+      "Accounts for regional salary variations and cost-of-living adjustments between source and destination cities",
+      "Recommends company location premiums and industry benchmarks that justify the expected salary jump"
+    ],
+    "task_description": "Generate a plan to increase the annual salary of an employee in India by changining the company",
+    "scenario": "Testing with a niche scenario of an employee considering relocation within India (e.g., Bangalore to Mumbai, or tier-2 to tier-1 city) while changing companies, examining cost-of-living adjustments, company location premiums, and regional salary variations"
+  }
+]
