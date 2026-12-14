@@ -1,5 +1,7 @@
 import os
 from anthropic import Anthropic
+from dotenv import load_dotenv
+load_dotenv()
 
 client = Anthropic(
     # This is the default and can be omitted

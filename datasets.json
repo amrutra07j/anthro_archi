@@ -1,14 +1,14 @@
 [
     {
-        "task": "Write a Python function that takes a PySpark DataFrame and a list of column names, and returns a new DataFrame with duplicate rows removed based only on those columns, keeping the first occurrence ordered by a 'timestamp' column.",
+        "task": "Write a Python function named add_total_price that takes a PySpark DataFrame with columns 'quantity' and 'unit_price' and returns a new DataFrame with an additional column 'total_price' equal to quantity multiplied by unit_price, rounded to 2 decimal places.",
         "format": "Python"
     },
     {
-        "task": "Create a JSON object representing a PySpark StructType schema (as produced by df.schema.json()) for a DataFrame with three fields: 'user_id' (non-nullable long), 'email' (nullable string), and 'signup_date' (nullable date).",
+        "task": "Create a JSON object representing a PySpark StructType schema (as produced by schema.json()) for a DataFrame with three fields: 'user_id' (non-nullable long), 'email' (nullable string), and 'signup_date' (nullable date).",
         "format": "JSON"
     },
     {
-        "task": "Write a regular expression suitable for use with PySpark's regexp_extract that captures the HTTP status code (a three-digit number) from Apache access log lines such as '127.0.0.1 - - [10/Oct/2023:13:55:36 +0000] \"GET /index.html HTTP/1.1\" 200 2326'.",
+        "task": "Write a regular expression suitable for use with PySpark's regexp_extract function that captures the HTTP status code (a three-digit number) from Apache access log lines such as '127.0.0.1 - - [10/Oct/2023:13:55:36 +0000] \"GET /index.html HTTP/1.1\" 200 2326'.",
         "format": "Regex"
     }
 ]

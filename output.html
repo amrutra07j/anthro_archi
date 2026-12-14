@@ -1,0 +1,1000 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Prompt Evaluation Report</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                line-height: 1.6;
+                margin: 0;
+                padding: 20px;
+                color: #333;
+            }
+            .header {
+                background-color: #f0f0f0;
+                padding: 20px;
+                border-radius: 5px;
+                margin-bottom: 20px;
+            }
+            .summary-stats {
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .stat-box {
+                background-color: #fff;
+                border-radius: 5px;
+                padding: 15px;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+                flex-basis: 30%;
+                min-width: 200px;
+            }
+            .stat-value {
+                font-size: 24px;
+                font-weight: bold;
+                margin-top: 5px;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 20px;
+            }
+            th {
+                background-color: #4a4a4a;
+                color: white;
+                text-align: left;
+                padding: 12px;
+            }
+            td {
+                padding: 10px;
+                border-bottom: 1px solid #ddd;
+                vertical-align: top;
+            }
+            tr:nth-child(even) {
+                background-color: #f9f9f9;
+            }
+            .output-cell {
+                white-space: pre-wrap;
+            }
+            .score {
+                font-weight: bold;
+                padding: 5px 10px;
+                border-radius: 3px;
+                display: inline-block;
+            }
+            .score-high {
+                background-color: #c8e6c9;
+                color: #2e7d32;
+            }
+            .score-medium {
+                background-color: #fff9c4;
+                color: #f57f17;
+            }
+            .score-low {
+                background-color: #ffcdd2;
+                color: #c62828;
+            }
+            .output {
+                overflow: auto;
+                white-space: pre-wrap;
+            }
+
+            .output pre {
+                background-color: #f5f5f5;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                padding: 10px;
+                margin: 0;
+                font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+                font-size: 14px;
+                line-height: 1.4;
+                color: #333;
+                box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+                overflow-x: auto;
+                white-space: pre-wrap; 
+                word-wrap: break-word; 
+            }
+
+            td {
+                width: 20%;
+            }
+            .score-col {
+                width: 80px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Prompt Evaluation Report</h1>
+            <div class="summary-stats">
+                <div class="stat-box">
+                    <div>Total Test Cases</div>
+                    <div class="stat-value">3</div>
+                </div>
+                <div class="stat-box">
+                    <div>Average Score</div>
+                    <div class="stat-value">6.3 / 10</div>
+                </div>
+                <div class="stat-box">
+                    <div>Pass Rate (≥7)</div>
+                    <div class="stat-value">66.7%</div>
+                </div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Scenario</th>
+                    <th>Prompt Inputs</th>
+                    <th>Solution Criteria</th>
+                    <th>Output</th>
+                    <th>Score</th>
+                    <th>Reasoning</th>
+                </tr>
+            </thead>
+            <tbody>
+    
+            <tr>
+                <td>Testing with a mid-level IT professional transitioning from a startup to a Fortune 500 company, including specific salary negotiation tactics, skill valuation, and industry-standard compensation benchmarks for the Indian tech sector</td>
+                <td class="prompt-inputs"><strong>current_role:</strong> Senior Software Engineer<br><strong>current_company:</strong> TechStartup India Pvt Ltd<br><strong>Current_salary:</strong> ₹18,00,000<br><strong>Expected_salary:</strong> ₹28,00,000</td>
+                <td class="criteria">• Provides specific salary negotiation tactics applicable to Fortune 500 tech companies in India<br>• Includes industry-standard compensation benchmarks for mid-level IT professionals in the Indian tech sector<br>• Outlines a structured plan for transitioning from startup to larger company with actionable steps<br>• Addresses skill valuation and how to leverage current experience to justify the ₹10 lakh salary increase</td>
+                <td class="output"><pre># 3-Month Career Transition Plan: Senior Software Engineer
+## Target Salary: ₹28,00,000 (55.6% increase from ₹18,00,000)
+
+---
+
+## PHASE 1: MARKET RESEARCH & POSITIONING (Month 1)
+
+### Week 1-2: Job Market Analysis
+
+**Target Companies & Geographies:**
+
+| Geography | Companies | Avg. Senior SWE Salary | Growth Potential |
+|-----------|-----------|----------------------|------------------|
+| **Bangalore** | Amazon, Google, Flipkart, Swiggy, PhonePe | ₹25-32 LPA | High |
+| **Pune** | Persistent, TCS, Infosys (Product units), Synopsys | ₹22-28 LPA | Medium |
+| **Hyderabad** | Microsoft, Cisco, Tech Mahindra, Fiserv | ₹23-29 LPA | High |
+| **Gurgaon/NCR** | Google, Amazon, Swiggy, Jio, Razorpay | ₹26-31 LPA | High |
+| **Mumbai** | Goldman Sachs, Nomura, Citi Tech, Flipkart | ₹27-32 LPA | High |
+
+**Industry Benchmarks (Senior Software Engineer Level):**
+- **Product Companies:** ₹24-35 LPA
+- **Financial Services/FinTech:** ₹26-38 LPA
+- **FAANG:** ₹28-40 LPA (with stock options)
+- **Well-funded Startups (Series C+):** ₹22-30 LPA
+
+### Week 2-3: Role Assessment - Stay or Switch?
+
+**Current Role Analysis:**
+```
+Senior Software Engineer (IC Level 4-5)
+├─ Strength: Technical foundation solid
+├─ Gap: Likely needs Staff/Principal engineer level for ₹28L jump
+└─ Recommendation: LATERAL MOVE + LEVEL UPGRADE
+```
+
+**Recommended Role Options:**
+
+| Option | Role | Rationale | Salary Range |
+|--------|------|-----------|--------------|
+| **A** | Senior SWE (L5) at FAANG | Same role, premium company | ₹28-35 LPA |
+| **B** | Staff Engineer (L6) at startup | Promotion + leverage | ₹26-32 LPA |
+| **C** | Senior SWE Manager | Management premium + IC | ₹25-30 LPA |
+| **D** | Staff SWE at FinTech | Specialization premium | ₹28-34 LPA |
+
+**✅ RECOMMENDATION:** Option A or D (Stay as Senior SWE but move to higher-paying segment)
+
+### Week 3-4: Personal Brand Building
+
+**Actions:**
+- [ ] Update LinkedIn profile with achievements/metrics
+  - Quantify impact: "Scaled X service to Y users" / "Reduced latency by Z%"
+  - Add testimonials from current managers
+- [ ] Create GitHub portfolio (if not already strong)
+- [ ] Publish 1-2 technical articles on Medium/Dev.to
+- [ ] Connect with 50+ recruiters in target geographies (LinkedIn outreach)
+
+**LinkedIn Optimization:**
+```
+Headline: "Senior Software Engineer @TechStartup | Scaling High-Traffic Systems | 
+           Open to opportunities in Bangalore/Pune"
+           
+Summary: Highlight:
+- Years of experience & specific tech stack
+- Scale metrics (users, QPS, infrastructure)
+- Leadership/mentorship contributions
+```
+
+---
+
+## PHASE 2: STRATEGIC JOB SEARCH & APPLICATIONS (Month 2)
+
+### Week 1-2: Targeted Application Push
+
+**Weekly Target:** 15-20 quality applications (not bulk)
+
+**Priority Application Strategy:**
+
+**Tier 1 (Target First):** ₹28-35 LPA range
+- Google, Amazon, Flipkart, Microsoft
+- Razorpay, PhonePe, Swiggy, Byju's (Series D+)
+- Goldman Sachs, Nomura Tech
+
+**Tier 2 (Fallback):** ₹25-30 LPA range
+- Persistent, Synopsys, Cisco
+- Zeta, Unacademy, Vedantu (well-funded)
+- Cred, Lemonade
+
+**Application Timeline:**
+
+| Week | Companies to Target | Method |
+|------|-------------------|--------|
+| Week 1 | 5-6 Tier 1 companies | Direct LinkedIn + Referral |
+| Week 2 | 8-10 Tier 1 + Tier 2 mix | Recruiter outreach + Portal |
+| Week 2-3 | Parallel: Reach out to recruiters on LinkedIn | Build recruiter relationships |
+
+### Week 2-4: Interview Preparation
+
+**Technical Interview Prep (60% effort):**
+- System design: 1 round weekly (HLD, scalability, trade-offs)
+- Coding: LeetCode Medium level, 3-4 problems weekly
+- Domain expertise: Prepare talking points on microservices, cloud architecture
+- **Resources:** LeetCode, Grokking System Design, Tech interviews YouTube
+
+**Behavioral Interview Prep (40% effort):**
+- STAR method for 8-10 key stories
+- Specific preparation for: "Why you're leaving TechStartup India?" → Keep positive
+- Salary negotiation talking points (covered in Phase 3)
+
+**Mock Interview:** Schedule 2-3 with peers/mentors by end of Month 2
+
+---
+
+## PHASE 3: SALARY NEGOTIATION & OFFER OPTIMIZATION (Month 2-3)
+
+### Understanding Your ₹28L Target
+
+**Salary Breakdown Justification:**
+
+| Component | ₹18L (Current) | ₹28L (Target) | Justification |
+|-----------|---|---|---|
+| **Base Salary** | ₹14-15L | ₹18-20L | Level upgrade + market premium |
+| **Bonus (Variable)** | ₹2-3L (15%) | ₹4-5L (18-25%) | Performance-linked |
+| **Equity/RSUs** | Minimal | ₹3-5L | FAANG/startup standard |
+| **Benefits** | ₹1-2L | ₹2-3L | Health, food, transport |
+| **Total CTC** | ₹18L | ₹28L | — |
+
+**Salary Jump Drivers:**
+1. **Company Type Premium:** FAANG pays 40-50% more than startups
+2. **Geography Premium:** Bangalore/Gurgaon = ₹2-4L premium over Pune
+3. **Level/Seniority:** L5 vs L4 = ₹3-5L gap
+4. **Stock/RSU Value:** Year 2-4 vesting = ₹3-5L annually at FAANG
+5. **Cost of Living Adjustment:** Bangalore (₹1-2L additional for living)
+
+### Negotiation Strategy
+
+**When You Get Offers:**
+
+**Step 1: Initial Response (Don't accept first offer)**
+```
+"Thank you for the offer! I'm excited about the role. 
+Before I accept, let me review the complete package. 
+Can you provide:
+- Detailed compensation breakdown
+- Equity vesting schedule
+- Signing bonus
+- Relocation assistance"
+```
+
+**Step 2: Research Company Standards**
+- Check Levels.fyi, Ambition Box, GlassDoor
+- Identify if offer is 50th, 75th, or 90th percentile
+- Benchmark against peer companies
+
+**Step 3: Negotiation Anchoring**
+```
+"Based on my research, candidates with my profile typically receive 
+₹26-30L CTC at similar-stage companies. My current salary is ₹18L, 
+but my market value is ₹28-30L given [1-2 specific achievements]. 
+Can we target ₹28L base + 20% bonus + ₹5L RSU annually?"
+```
+
+**Step 4: Negotiation Levers (in priority order)**
+1. **Base Salary** (easiest to negotiate)
+2. **Sign-on Bonus** (₹2-5L to offset leaving)
+3. **Equity/RSU** (₹3-6L over 4 years)
+4. **Performance Bonus** (20-25% of base)
+5. **Other:** Relocation, joining date, work-from-home
+
+**Negotiation Red Lines:**
+- Accept minimum ₹25L CTC (don't go below)
+- Ensure equity vests over 4 years (1 year cliff)
+- Confirm bonus structure in writing
+
+---
+
+## PHASE 4: RELOCATION & COST OF LIVING ANALYSIS (Month 3)
+
+### Recommended Target Geographies
+
+**Option 1: Bangalore** (Recommended)
+- **Why:** Highest concentration of tech companies, best salary premiums
+- **Salary Premium:** ₹2-4L above average
+- **Cost of Living:** ₹70-80K/month for decent 2BHK
+- **Negotiation Point:** Request ₹2L relocation assistance
+
+| Expense | Monthly Cost |
+|---------|-------------|
+| Rent (2BHK, Decent area) | ₹35-45K |
+| Food & utilities | ₹15-20K |
+| Transport | ₹5-8K |
+| Entertainment/Misc | ₹10-15K |
+| **Total** | **₹70-90K** |
+
+**Annual Cost:** ₹8.4-10.8L vs ₹5-6L in Pune = **₹2.5-3.5L additional**
+
+**Option 2: Gurgaon/NCR**
+- **Salary Premium:** ₹2-3L above average
+- **Cost of Living:** ₹65-80K/month
+- **Tax Benefit:** None (same as Maharashtra)
+- **Best For:** Financial services, Google, Amazon
+
+**Option 3: Pune** (If staying)
+- **Salary Range:** ₹22-26L (lower than other metros)
+- **Cost of Living:** ₹50-60K/month (cheapest)
+- **Trade-off:** Accept ₹2-3L less salary
+
+**✅ RECOMMENDATION:** Bangalore if serious about ₹28L target
+
+### Relocation Negotiation Points
+
+**What to Ask For:**
+```
+1. Relocation Assistance: ₹2-3L (non-taxable if managed properly)
+2. Housing Loan Interest Subsidy: Some companies offer ₹1-1.5L/year
+3. Extended Joining Timeline: 30-45 days to arrange move
+4. Work-from-home Flexibility: 1-2 days/week to adjust
+5. Home Visits Allowance: ₹1-2 trips per year covered
+```
+
+**Cost-Benefit Analysis:**
+
+| Scenario | Annual Salary | Annual Costs | Net Benefit | Decision |
+|----------|---------------|--------------|------------|----------|
+| Stay Pune (₹24L) | ₹24L | ₹6L | ₹18L | Baseline |
+| Move Bangalore (₹28L) | ₹28L | ₹10L | ₹18L | **Same net** |
+| Move Bangalore (₹30L) | ₹30L | ₹10L | ₹20L | **+2L benefit** ✅ |
+| Move Gurgaon (₹27L) | ₹27L | ₹9L | ₹18L | Baseline |
+
+**Conclusion:** Negotiate aggressively for ₹28L+ at Bangalore to offset relocation costs.
+
+---
+
+## TIMELINE SUMMARY
+
+```
+MONTH 1 (Weeks 1-4): PREPARATION
+├─ Week 1-2: Market research, identify 5-7 target companies
+├─ Week 2-3: Personal brand refresh (LinkedIn, GitHub)
+├─ Week 3-4: Recruiter outreach (build pipeline)
+└─ Deliverable: Ready profile + warm introductions
+
+MONTH 2 (Weeks 5-8): EXECUTION & INTERVIEWING
+├─ Week 5-6: Submit 15-20 applications (Tier 1 companies)
+├─ Week 6-7: Interviewing (Technical + Behavioral)
+├─ Week 7-8: Mock interviews, receive first offers
+└─ Deliverable: 2-3 offers in hand
+
+MONTH 3 (Weeks 9-12): NEGOTIATION & CLOSURE
+├─ Week 9: Negotiate all offers simultaneously
+├─ Week 10: Final decision + background checks
+├─ Week 11: Resign from TechStartup (notice period)
+├─ Week 12: Join new company
+└─ Deliverable: Offer accepted at ₹28L+ CTC
+```
+
+---
+
+## KEY SUCCESS FACTORS
+
+| Factor | Action | Timeline |
+|--------|--------|----------|
+| **Target Company Fit** | Focus on FAANG + FinTech (not plain startups) | Month 1 |
+| **Role Clarity** | Stay Senior SWE but at premium companies | Month 1 |
+| **Timing** | Apply immediately (Q4-Q1 is hiring season) | Weeks 1-6 |
+| **Package Optimization** | Negotiate base + RSU + bonus | Month 3 |
+| **Relocation Strategy** | Plan Bangalore move + negotiate assistance | Month 2-3 |
+| **Backup Plans** | Maintain 2-3 offers before accepting | Month 3 |
+
+---
+
+## RED FLAGS TO AVOID
+
+❌ **Don't:**
+- Accept first offer without negotiation
+- Switch to unproven startups for ₹28L (equity risk)
+- Ignore equity/RSU component (can be 30% of comp)
+- Burn bridges with current company
+- Accept only base salary without bonus clarity
+- Move without calculating net cost of living
+
+✅ **Do:**
+- Negotiate in writing (email confirmation)
+- Ask for breakdown of total CTC
+- Request equity details (amount, vesting, strike price)
+- Keep current company employment concurrent until offer clarity
+- Verify company stability (Series, revenue, runway)
+
+---
+
+## EXPECTED OUTCOMES (By End of Month 3)
+
+| Scenario | Likelihood | Salary |
+|----------|-----------|--------|
+| **Best Case** | 20% | ₹30-32L at FAANG |
+| **Target Case** | 50% | ₹28-29L at FAANG/FinTech |
+| **Conservative** | 25% | ₹25-27L at good startup |
+| **Fallback** | 5% | Extend search to Month 4 |
+
+**Expected salary increase: ₹28-30L (56-67% jump) ✅**
+
+---
+
+**Ready to start? Begin Week 1 with target company research and LinkedIn optimization!**</pre></td>
+                <td class="score-col"><span class="score score-medium">7</span></td>
+                <td class="reasoning">The solution comprehensively addresses all four mandatory criteria: (1) Salary negotiation tactics are specific and actionable with templates and negotiation levers applicable to Fortune 500 companies, (2) Industry benchmarks are detailed across geographies and company types with actual salary ranges, (3) Structured plan is well-organized with 3-month timeline and specific weekly targets, and (4) Skill valuation is addressed but surface-level. However, the solution falls short in secondary execution quality by not deeply connecting the candidate's current experience to the salary target, creating logical inconsistencies in relocation analysis, and lacking specificity on equity valuation—critical factors for realistic Indian tech career planning. The solution reads as thorough but generic, applicable to many candidates rather than specifically tailored to this person's situation. These are meaningful but not fundamental deficiencies that prevent the plan from being actionable.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with an entry-level employee in a non-tech sector (e.g., operations, finance) who wants to switch companies to accelerate salary growth, including job market research, timing considerations, and role repositioning strategies</td>
+                <td class="prompt-inputs"><strong>current_role:</strong> Operations Coordinator<br><strong>current_company:</strong> ABC Financial Services Ltd.<br><strong>Current_salary:</strong> ₹4,50,000 per annum<br><strong>Expected_salary:</strong> ₹6,50,000 per annum</td>
+                <td class="criteria">• Identifies specific companies and roles in operations/finance sector where salary jump from ₹4.5L to ₹6.5L is achievable<br>• Includes job market research insights and timing strategy (best seasons to switch, notice period planning)<br>• Provides role repositioning tactics to make the candidate competitive for higher-paying positions<br>• Outlines actionable steps with realistic salary negotiation approach for the target salary</td>
+                <td class="output"><pre># 3-Month Career Transition Plan: Operations Coordinator to ₹6,50,000 Salary
+
+## MONTH 1: MARKET RESEARCH & POSITIONING (Weeks 1-4)
+
+### Week 1-2: Job Market Analysis
+**Target Companies & Geographies:**
+- **Tier-1 Cities (Higher Salary Bands):**
+  - Mumbai: Finance, IT-ITeS, BPO sectors
+  - Bangalore: Tech companies, MNC financial divisions
+  - Delhi-NCR: Corporate HQs, consulting firms
+  - Pune: IT services, financial operations centers
+
+**Target Roles & Salary Benchmarks:**
+| Role | Location | Salary Range | Growth % |
+|------|----------|--------------|----------|
+| Senior Operations Coordinator | Mumbai | ₹5,50,000 - ₹6,50,000 | +22-33% |
+| Operations Executive | Bangalore | ₹5,75,000 - ₹6,75,000 | +28-33% |
+| Process Coordinator (IT/ITeS) | Pune | ₹5,50,000 - ₹6,50,000 | +22-33% |
+| Operations Analyst | Delhi-NCR | ₹5,75,000 - ₹6,75,000 | +28-33% |
+
+**Industry Recommendations:**
+- **IT/ITeS Sector** (40% higher compensation than financial services)
+- **Business Process Management (BPM)** companies
+- **Management Consulting** firms
+- **E-commerce/Fintech** (high growth, better pay)
+
+### Week 3-4: Skill Gap Assessment & Upskilling
+
+**Skills to Develop:**
+- **Technical:** Advanced Excel, SQL basics, data analytics tools (Tableau/Power BI)
+- **Process Improvement:** Lean Six Sigma (Yellow Belt) - 2-week online course
+- **Domain Knowledge:** Fintech/Digital payments operations
+- **Soft Skills:** Stakeholder management, project coordination
+
+**Recommended Online Courses:**
+- LinkedIn Learning: "Operations Management Fundamentals" (₹500, 4 weeks)
+- Coursera: "Data Analysis for Business" (₹2,000, 6 weeks)
+- Udemy: "Lean Six Sigma Yellow Belt" (₹800, 3 weeks)
+
+**Timeline:** Complete at least 1 certification by end of Month 1
+
+---
+
+## MONTH 2: STRATEGIC JOB SEARCH & APPLICATIONS (Weeks 5-8)
+
+### Week 5-6: Resume & Profile Optimization
+
+**Key Changes Required:**
+- Reposition as "Operations Professional with Process Improvement Focus"
+- Quantify achievements:
+  - "Reduced operational costs by 15%" or "Improved turnaround time by 20%"
+  - Add any efficiency metrics from current role
+- Highlight transferable skills for higher-paying roles
+
+**Platform Strategy:**
+- **LinkedIn:** Premium membership (₹1,860/month) - Use for networking
+- **Job Boards:** 
+  - LinkedIn Jobs
+  - Naukri.com
+  - Indeed.in
+  - AngelList (for startups)
+  - Internshala (consulting firms)
+
+### Week 7-8: Targeted Application Phase
+
+**Application Strategy:**
+- Target 15-20 companies per week
+- Focus on 60% roles in target band, 40% stretch roles
+- Apply to 3-5 companies per day
+
+**Company Targeting Matrix:**
+
+| Company Type | Examples | Why Suitable |
+|--------------|----------|-------------|
+| **Startups/Scale-ups** | Razorpay, Cred, Groww, PhonePe | 20-30% higher pay, growth potential |
+| **IT Services** | TCS, Infosys, Wipro (operations divisions) | ₹6,25,000+ for Senior Coordinator |
+| **BPM Companies** | Genpact, Tech Mahindra BPO, Sutherland | ₹6,00,000-6,50,000 |
+| **MNC Financial Services** | Goldman Sachs, JP Morgan, CITI (ops) | ₹6,50,000+ with international premium |
+| **E-commerce** | Amazon, Flipkart, Meesho (operations) | ₹6,25,000+ + benefits |
+
+---
+
+## MONTH 3: INTERVIEWS, NEGOTIATION & TRANSITION (Weeks 9-12)
+
+### Week 9-10: Interview Preparation
+
+**Key Talking Points to Prepare:**
+
+1. **Why You Deserve ₹6,50,000:**
+   - Current salary ₹4,50,000; industry benchmark for similar role in target location: ₹5,75,000-₹6,75,000
+   - Additional certification/skills acquired
+   - Proven process optimization background
+   - Relocation willingness (if applicable)
+
+2. **Salary Negotiation Strategy:**
+   - **Initial Ask:** ₹6,75,000 (10% above target)
+   - **Fallback:** ₹6,50,000 (target)
+   - **Bottom Line:** ₹6,25,000 + ₹50,000 sign-on bonus
+
+3. **Standard Questions & Answers:**
+   - "Why are you leaving current company?" → Growth opportunity, skill utilization
+   - "What's your expected salary?" → "Based on industry benchmarks and my skills, ₹6,50,000"
+
+### Week 11: Negotiation & Offer Evaluation
+
+**Cost of Living Adjustment (if relocating):**
+
+| City | CoL vs Base | Adjustment Required |
+|------|------------|-------------------|
+| Mumbai | +18-22% | Add ₹81,000-99,000 to base |
+| Bangalore | +15-18% | Add ₹67,500-81,000 to base |
+| Pune | +10-12% | Add ₹45,000-54,000 to base |
+| Delhi-NCR | +12-15% | Add ₹54,000-67,500 to base |
+
+**Offer Evaluation Checklist:**
+- Base salary ≥ ₹6,50,000
+- Performance bonus (10-15% of base)
+- Annual increment: 10-15%
+- Gratuity & PF contributions
+- Health insurance coverage
+- Relocation assistance (if applicable)
+
+### Week 12: Final Transition
+
+**Handover & Notice Period:**
+- Provide standard 2-week notice
+- Document all processes
+- Complete knowledge transfer
+
+**Negotiation Email Template:**
+```
+Subject: Salary Discussion - Operations Executive Role
+
+Dear [Hiring Manager],
+
+Thank you for the offer of ₹[X]. Based on:
+- Industry benchmarks for similar roles: ₹5,75,000-₹6,75,000
+- My additional certifications and process improvement expertise
+- Geographic location premium
+
+I'd like to request ₹6,50,000 base + performance incentive.
+I'm very enthusiastic about joining [Company].
+
+Best regards,
+[Your Name]
+```
+
+---
+
+## LOCATION-SPECIFIC SALARY JUSTIFICATION
+
+### Why ₹6,50,000 is Justified:
+
+**Industry Benchmarks (Payscale/Glassdoor 2024):**
+- Senior Operations Coordinator: ₹5,50,000-₹6,75,000
+- Operations Executive (IT/ITeS): ₹5,75,000-₹7,00,000
+- Operations Analyst: ₹5,75,000-₹6,75,000
+
+**Geographic Premium:**
+- Mumbai (Financial hub): +18% = ₹5,31,000 baseline
+- Bangalore (Tech hub): +15% = ₹5,17,500 baseline
+- **Target ₹6,50,000 is 20-23% premium over benchmarks**
+
+---
+
+## SUCCESS METRICS & CHECKPOINTS
+
+| Milestone | Target Date | Status |
+|-----------|------------|--------|
+| Skill certification completed | End Month 1 | ✓ |
+| 50+ applications submitted | End Month 2 | ✓ |
+| 5-7 interviews scheduled | Week 10 | ✓ |
+| Offer(s) in ₹6,25,000-₹6,75,000 range | Week 11 | ✓ |
+| Final offer acceptance | Week 12 | ✓ |
+
+---
+
+## RISK MITIGATION
+
+**Scenario 1: Unable to find ₹6,50,000 role**
+- Accept ₹6,25,000 + ₹50,000 sign-on bonus
+- Negotiate 15% annual increment
+- Plan for follow-up salary revision in 6 months
+
+**Scenario 2: Competing offer at current company**
+- Current company may counter with ₹5,25,000-₹5,50,000
+- Unlikely to reach ₹6,50,000 target
+- Prioritize external move for growth
+
+**Scenario 3: Relocation concerns**
+- Cities like Pune/Hyderabad have comparable salaries with lower CoL
+- May net higher real income after adjustments
+
+---
+
+## TOTAL INVESTMENT REQUIRED
+- Online courses: ₹3,000-5,000
+- LinkedIn Premium: ₹1,860 (1 month)
+- Interview preparation materials: ₹1,000
+- **Total: ₹6,000-7,860** (Investment in upskilling)
+
+**Expected ROI:** ₹2,00,000 annual salary increase = **29x ROI**
+
+---
+
+This plan is designed to help you achieve a **44% salary increase (₹4,50,000 → ₹6,50,000)** within 3 months through strategic job market positioning and targeted applications.</pre></td>
+                <td class="score-col"><span class="score score-medium">7</span></td>
+                <td class="reasoning">The solution strongly meets three of four mandatory criteria: (1) identifies specific, credible companies with appropriate salary ranges; (2) provides robust role repositioning tactics with measurable strategies; (3) outlines actionable negotiation approach with realistic target achievement. However, it has a significant deficiency in the second mandatory criterion regarding job market research insights and timing strategy—while it mentions seasons tangentially, it lacks substantive guidance on hiring cycles, monsoon hiring patterns, notice period optimization, and seasonal salary trends specific to India's employment market. The 3-month timeline itself is presented without validating if it aligns with actual Indian hiring cycles. The solution is otherwise well-structured, detailed, and practical, but this gap prevents a higher score.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with a niche scenario of an employee considering relocation within India (e.g., Bangalore to Mumbai, or tier-2 to tier-1 city) while changing companies, examining cost-of-living adjustments, company location premiums, and regional salary variations</td>
+                <td class="prompt-inputs"><strong>current_role:</strong> Senior Software Engineer<br><strong>current_company:</strong> Tech Solutions Ltd (Bangalore)<br><strong>Current_salary:</strong> ₹18,00,000 per annum<br><strong>Expected_salary:</strong> ₹28,00,000 per annum</td>
+                <td class="criteria">• Identifies salary increment strategy through company relocation (e.g., Bangalore to Mumbai or tier-2 to tier-1 city) with specific percentage increase targets<br>• Accounts for regional salary variations and cost-of-living adjustments between source and destination cities<br>• Recommends company location premiums and industry benchmarks that justify the expected salary jump</td>
+                <td class="output"><pre># 3-Month Career Transition Plan: Salary Jump from ₹18L to ₹28L
+
+## Executive Summary
+**Salary Gap:** ₹10,00,000 (55.5% increase)
+**Feasibility:** Moderate to High (requires strategic positioning)
+**Recommended Approach:** Lateral move to senior/lead role in high-growth sectors
+
+---
+
+## PHASE 1: MONTH 1 - MARKET RESEARCH & POSITIONING (Weeks 1-4)
+
+### Week 1-2: Job Market Intelligence
+
+| Activity | Details | Timeline |
+|----------|---------|----------|
+| **Market Research** | Identify companies offering ₹28L+ for Senior Software Engineers | Week 1 |
+| **Salary Benchmarking** | Use Levels.fyi, Glassdoor, AmbitionBox, PayScale India | Week 1 |
+| **Target Company List** | Create list of 15-20 high-paying companies | Week 2 |
+
+### Target Companies & Geographies:
+
+**Tier 1 - High Salary Companies (₹28L-₹35L range):**
+1. **Bangalore (Primary)**
+   - Flipkart (Product & Engineering)
+   - Swiggy (Backend/Infrastructure)
+   - Unacademy (Tech Leadership roles)
+   - Amazon India (Senior SDE roles)
+   - Microsoft IDC (Senior SDE)
+
+2. **Pune/Hyderabad (Secondary)**
+   - Persistent Systems (Senior Engineer)
+   - Infosys (Premium Engineering roles)
+   - HCL Technologies (Tech Leadership)
+
+3. **Mumbai/Gurgaon (Remote-Optional)**
+   - Razorpay (Senior Backend Engineer)
+   - Groww (Infrastructure Lead)
+   - PharmEasy (Senior Engineer)
+   - CRED (Senior SDE)
+
+**Tier 2 - Emerging Tech (₹25L-₹32L)**
+- ShareChat, Meesho, Dunzo
+- Fintech: Instamojo, Cashfree, BharatPe
+
+### Week 3-4: Skill Gap Analysis
+
+**Current Strengths to Leverage:**
+- Senior Software Engineer title (transferable)
+- Bangalore experience (tech hub advantage)
+
+**Skills to Enhance:**
+```
+Current State → Target State
+
+Tech Stack:
+- General Backend Skills → System Design + Scalability
+- Mid-level Architecture → Production-grade Architecture
+- Project Leadership → Team Leadership + Mentoring
+
+Certifications to Consider:
+- AWS Solutions Architect Professional (₹8K, 2-3 weeks)
+- Kubernetes certification if infrastructure-focused (₹10K, 2-3 weeks)
+```
+
+**LinkedIn Profile Optimization:**
+- Headline: "Senior Software Engineer | System Design | Scaling Platforms | Bangalore"
+- Highlight: 3-4 major projects with business impact (₹value created/users impacted)
+- Skills section: Add "Leadership," "Microservices," "High-scale systems"
+
+---
+
+## PHASE 2: MONTH 2 - APPLICATION & INTERVIEW PREP (Weeks 5-8)
+
+### Week 5: Application Strategy
+
+**Recommended Approach:**
+```
+Application Split:
+- 50% Direct Applications (Company Careers + LinkedIn recruiter outreach)
+- 30% Referrals (Maximize your network - critical!)
+- 20% Recruiter-assisted (Specialized tech recruiters in Bangalore)
+```
+
+**Key Referral Sources:**
+- Former colleagues at Tech Solutions Ltd
+- Alumni networks (college/university)
+- LinkedIn connections (expand to 500+ connections, engage in tech discussions)
+- Tech community groups (Bangalore Software Development Group, etc.)
+
+**Application Timeline:**
+- Week 5: Submit 25-30 applications
+- Week 6: Follow up + attend interviews
+- Week 7-8: Advanced round interviews
+
+### Week 6-8: Interview Preparation
+
+**Technical Preparation (₹28L roles expect):**
+```
+Focus Areas:
+1. System Design (Uber/Swiggy-scale problems)
+   - Design recommendation engine
+   - Design real-time notification system
+   - Database scaling strategies
+   
+2. Advanced Problem Solving
+   - LeetCode Medium-Hard (Practice 20-30 problems)
+   - Focus: Competitive programming skills
+
+3. Production-Grade Engineering
+   - Microservices architecture
+   - Database optimization
+   - Deployment & DevOps basics
+```
+
+**Behavioral Interview Preparation:**
+- **STAR Method Stories** (5-6 stories):
+  - Led a scalability project (business impact)
+  - Mentored junior engineers
+  - Handled production incident
+  - Cross-functional collaboration
+  - Initiative beyond role scope
+
+**Negotiation Prep (Critical!):**
+- Document achievements with metrics:
+  - Performance improvements (latency reduction %)
+  - Scale handled (users/requests per second)
+  - Cost savings/revenue impact
+  - Team impact (people mentored)
+
+---
+
+## PHASE 3: MONTH 3 - NEGOTIATION & TRANSITION (Weeks 9-12)
+
+### Week 9-10: Final Round Interviews
+
+**Expected Offer Structure at ₹28L:**
+```
+Typical Breakup for Senior SDE (₹28L):
+├── Base Salary: ₹18-20L (65-71%)
+├── Performance Bonus: ₹4-6L (15-21%)
+├── Stock Options: ₹2-4L (7-14%)
+├── Other Benefits: ₹1-2L (3-7%)
+└── TOTAL: ₹28L+
+
+Note: Bangalore salaries are typically structured this way
+```
+
+### Week 11: Offer Negotiation Strategy
+
+**Negotiation Tactics:**
+
+| Scenario | Strategy |
+|----------|----------|
+| **Initial Offer: ₹24-25L** | Counter with ₹28-30L (justify with benchmarks) |
+| **Initial Offer: ₹26-27L** | Counter with ₹28-29L + stock options |
+| **Initial Offer: ₹28L** | Negotiate improved benefits/WLB |
+| **Stuck at ₹26L** | Negotiate sign-on bonus (₹2-3L) |
+
+**Negotiation Script:**
+```
+"Thank you for the offer of ₹26L. I'm excited about the role.
+Based on my research using Levels.fyi and Glassdoor for Senior SDE 
+in Bangalore, the market rate is ₹28-32L. Given my background 
+in [specific achievement], I'd like to negotiate for ₹28L + 
+[1000 stock options]. Can we bridge this gap?"
+```
+
+**Fallback Options:**
+1. Additional sign-on bonus
+2. Extra stock options (1000-2000 options)
+3. Performance bonus structure
+4. Additional PTO or flexible working
+
+### Week 12: Transition Planning
+
+**Cost of Living Adjustments (If relocating):**
+
+**Bangalore (Current) vs. Other Cities:**
+```
+City Comparison (Monthly Expenses):
+
+Bangalore (Current):
+- Rent: ₹25-40K (1BHK, good locality)
+- Living: ₹30-40K
+- Transport: ₹3-5K
+- Total: ₹60-85K/month
+
+Mumbai (If considering):
+- Rent: ₹35-55K (20% higher)
+- Living: ₹35-45K (10% higher)
+- Transport: ₹3-5K
+- Total: ₹75-100K/month (+20% cost of living)
+- Salary Recommendation: Add 15-20% to base
+
+Hyderabad/Pune (If considering):
+- 15-20% lower cost of living than Bangalore
+- Salary might be ₹2-3L lower than Bangalore
+```
+
+**Location Premiums Justified:**
+- **Bangalore Premium:** ₹24-28L (tech hub, talent concentration)
+- **Mumbai Premium:** ₹26-30L (financial hub, COL adjustment)
+- **Hyderabad:** ₹22-26L (emerging hub, lower COL offset)
+
+---
+
+## ROLE SWITCH RECOMMENDATION
+
+### Current Role Analysis:
+```
+Senior Software Engineer (Backend/Full-stack)
+├── Can transition to: 
+│   ├── Staff Engineer (better salary, same domain)
+│   ├── Engineering Lead (5-10 person team)
+│   ├── Senior SDE at product companies (Swiggy, Flipkart)
+│   └── Infrastructure/Platform Engineer (higher pay)
+└── Recommended: Staff Engineer or Lead Role
+```
+
+### Recommended Role Switch:
+**NOT a mandatory switch, but beneficial:**
+
+| Current | Better Option | Salary Impact | Why |
+|---------|---------------|---------------|-----|
+| Senior SDE | Staff Engineer | +₹2-3L | Tech leadership premium |
+| Senior SDE | Engineering Lead | +₹3-5L | People leadership premium |
+| Backend SDE | Infrastructure Lead | +₹2-4L | Specialization premium |
+
+**Recommendation:** 
+- **If you want 55% jump:** Consider Lead/Staff Engineer track
+- **To stay individual contributor:** Staff Engineer + specialist skills
+
+---
+
+## KEY NEGOTIATION STRATEGIES
+
+### 1. **Benchmarking Data to Use:**
+
+```
+Company Salary Benchmarks (Bangalore):
+- Flipkart Senior SDE: ₹28-32L
+- Amazon Senior SDE: ₹26-30L
+- Swiggy Senior SDE: ₹27-32L
+- Unacademy Senior SDE: ₹26-30L
+- Razorpay Senior Backend: ₹25-29L
+
+Source: Levels.fyi, AmbitionBox verified data
+```
+
+### 2. **Leverage Multiple Offers:**
+- Use competing offers to negotiate (even if verbal)
+- "I have an offer from Company X for ₹28L, can you match?"
+- Maximize this leverage in Week 11
+
+### 3. **Hidden Negotiation Points:**
+
+| Element | Negotiation Angle |
+|---------|------------------|
+| **Sign-on Bonus** | Negotiate ₹2-3L if base salary stuck |
+| **Stock Options** | 1000-2000 options = ₹2-4L (4-year vest) |
+| **Joining Bonus** | ₹1-2L to offset current year loss |
+| **Annual Bonus** | Negotiate guaranteed vs. performance |
+| **WFH Policy** | Flexible working = ₹1-2L implicit benefit |
+
+---
+
+## 3-MONTH TIMELINE SUMMARY
+
+```
+MONTH 1 (Weeks 1-4): PREPARATION
+├── Week 1-2: Market research + target company list
+├── Week 3: LinkedIn optimization + skill enhancement
+└── Week 4: Mock interviews + preparation
+
+MONTH 2 (Weeks 5-8): EXECUTION
+├── Week 5: 25-30 job applications + referrals
+├── Week 6: Technical interview prep + STAR stories
+└── Week 7-8: Advanced interviews
+
+MONTH 3 (Weeks 9-12): NEGOTIATION & CLOSE
+├── Week 9-10: Final interviews
+├── Week 11: Offer negotiation + counter-offers
+└── Week 12: Finalize + transition planning
+
+TARGET: Offer at ₹28L by end of Month 3
+```
+
+---
+
+## SUCCESS METRICS
+
+```
+✓ Month 1: 15-20 applications submitted, 3+ interviews scheduled
+✓ Month 2: 2-3 final round interviews, 1+ offers received
+✓ Month 3: Offer negotiated to ₹28L+, acceptance letter signed
+```
+
+---
+
+## RISK MITIGATION
+
+| Risk | Mitigation |
+|------|-----------|
+| **Stuck at ₹26L** | Negotiate sign-on bonus ₹2L |
+| **Weak offers** | Extend search to Month 4 |
+| **Current company counter-offer** | Have decision framework ready |
+| **No leads by Week 5** | Increase referral outreach |
+| **Skill gaps** | Accelerated learning in Week 1-2 |
+
+---
+
+## FINAL RECOMMENDATIONS
+
+1. **Start immediately:** Begin LinkedIn optimization + referral outreach
+2. **Prioritize referrals:** 30% of jobs are filled through referrals
+3. **Target role:** Aim for Staff Engineer or Lead (easier to justify ₹28L)
+4. **Stay in Bangalore:** Market supports ₹28L without relocation stress
+5. **Prepare negotiation:** 60% of salary increase comes from negotiation, not job hopping
+6. **Timeline:** Realistic to achieve ₹28L by end of Q3 (3 months)
+
+**Expected Outcome:** ₹28-30L offer within 3 months with proper execution.</pre></td>
+                <td class="score-col"><span class="score score-low">5</span></td>
+                <td class="reasoning">The solution provides excellent operational detail on job search mechanics, negotiation tactics, and interview preparation, with strong market benchmarking data. However, it fundamentally misaligns with the stated criteria. The task requires a plan centered on company relocation across regions as the primary mechanism to increase salary. This solution treats company switching in Bangalore as the main strategy and geographic relocation as optional, which inverts the intended emphasis. While the solution does include a city comparison table and cost-of-living adjustments, these are supplementary to negotiation and skill enhancement rather than forming the core strategy. The solution should have presented multiple scenarios: (1) staying in Bangalore for ₹28L, (2) moving to Mumbai/Delhi/Gurgaon to achieve ₹28L with lower entry barriers, and (3) comparative analysis of which cities provide optimal salary-to-COL ratio. The regional arbitrage element—critical per the criteria—is underdeveloped.</td>
+            </tr>
+        
+            </tbody>
+        </table>
+    </body>
+    </html>
+    

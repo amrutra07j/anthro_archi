@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Star Catcher</title>
+<style>
+  body { margin:0; background:#111; color:#eee; font-family:sans-serif;
+         display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh; }
+  canvas { background:linear-gradient(#0a0a2a,#1a1a4a); border:2px solid #556; }
+  p { margin:8px; font-size:14px; color:#aab; }
+</style>
+</head>
+<body>
+<canvas id="game" width="480" height="640"></canvas>
+<p>Move: ← → or mouse/touch. Catch yellow stars, avoid red bombs. Press Space/click to start.</p>
+<script>
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+const W = canvas.width, H = canvas.height;
+
+let player, items, score, lives, state, spawnTimer, best = 0, keys = {};
+
+function reset() {
+  player = { x: W/2, w: 80, h: 16, speed: 7 };
+  items = [];
+  score = 0;
+  lives = 3;
+  spawnTimer = 0;
+}
+reset();
+state = 'start'; // start, play, over
+
+document.addEventListener('keydown', e => {
+  keys[e.key] = true;
+  if (e.key === ' ') { e.preventDefault(); startIfNeeded(); }
+});
+document.addEventListener('keyup', e => keys[e.key] = false);
+function startIfNeeded() {
+  if (state !== 'play') { reset(); state = 'play'; }
+}
+function pointerMove(clientX) {
+  const r = canvas.getBoundingClientRect();
+  player.x = (clientX - r.left) * (W / r.width);
+}
+canvas.addEventListener('mousemove', e => pointerMove(e.clientX));
+canvas.addEventListener('touchmove', e => { e.preventDefault(); pointerMove(e.touches[0].clientX); }, {passive:false});
+canvas.addEventListener('mousedown', startIfNeeded);
+canvas.addEventListener('touchstart', e => { pointerMove(e.touches[0].clientX); startIfNeeded(); });
+
+const stars = Array.from({length:60}, () => ({x:Math.random()*W, y:Math.random()*H, s:Math.random()*1.5+0.5}));
+
+function spawn() {
+  const bomb = Math.random() < 0.3;
+  items.push({
+    x: 20 + Math.random()*(W-40), y: -20, r: 14,
+    vy: 2 + Math.random()*2 + score/150,
+    bomb, rot: 0
+  });
+}
+
+function update() {
+  if (keys['ArrowLeft'] || keys['a']) player.x -= player.speed;
+  if (keys['ArrowRight'] || keys['d']) player.x += player.speed;
+  player.x = Math.max(player.w/2, Math.min(W - player.w/2, player.x));
+
+  spawnTimer--;
+  if (spawnTimer <= 0) { spawn(); spawnTimer = Math.max(20, 55 - score/5); }
+
+  const py = H - 40;
+  for (const it of items) {
+    it.y += it.vy;
+    it.rot += 0.05;
+    if (it.y + it.r >= py && it.y - it.r <= py + player.h &&
+        Math.abs(it.x - player.x) < player.w/2 + it.r*0.5) {
+      it.dead = true;
+      if (it.bomb) { lives--; } else { score += 10; }
+    } else if (it.y > H + 20) {
+      it.dead = true;
+      if (!it.bomb) lives--;
+    }
+  }
+  items = items.filter(i => !i.dead);
+  if (lives <= 0) { state = 'over'; best = Math.max(best, score); }
+}
+
+function drawStar(x, y, r, rot) {
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const a = rot + i * Math.PI/5 - Math.PI/2;
+    const rad = i % 2 ? r*0.45 : r;
+    ctx.lineTo(x + Math.cos(a)*rad, y + Math.sin(a)*rad);
+  }
+  ctx.closePath();
+  ctx.fillStyle = '#ffd93b'; ctx.fill();
+  ctx.strokeStyle = '#fff3a0'; ctx.stroke();
+}
+
+function drawBomb(x, y, r) {
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2);
+  ctx.fillStyle = '#e03030'; ctx.fill();
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('✖', x, y + 6);
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#fff';
+  for (const s of stars) {
+    s.y += s.s * 0.3; if (s.y > H) s.y = 0;
+    ctx.globalAlpha = 0.5; ctx.fillRect(s.x, s.y, s.s, s.s);
+  }
+  ctx.globalAlpha = 1;
+
+  for (const it of items) it.bomb ? drawBomb(it.x, it.y, it.r) : drawStar(it.x, it.y, it.r, it.rot);
+
+  // paddle
+  ctx.fillStyle = '#4fd1ff';
+  ctx.beginPath();
+  ctx.roundRect(player.x - player.w/2, H - 40, player.w, player.h, 8);
+  ctx.fill();
+
+  // HUD
+  ctx.fillStyle = '#fff'; ctx.font = '18px sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText('Score: ' + score, 10, 24);
+  ctx.textAlign = 'right';
+  ctx.fillText('♥'.repeat(Math.max(0, lives)), W - 10, 24);
+
+  ctx.textAlign = 'center';
+  if (state === 'start') {
+    ctx.font = 'bold 36px sans-serif'; ctx.fillText('Star Catcher', W/2, H/2 - 20);
+    ctx.font = '18px sans-serif'; ctx.fillText('Press Space or click to start', W/2, H/2 + 20);
+  } else if (state === 'over') {
+    ctx.font = 'bold 36px sans-serif'; ctx.fillText('Game Over', W/2, H/2 - 30);
+    ctx.font = '20px sans-serif';
+    ctx.fillText('Score: ' + score + '   Best: ' + best, W/2, H/2 + 5);
+    ctx.fillText('Press Space or click to restart', W/2, H/2 + 40);
+  }
+}
+
+function loop() {
+  if (state === 'play') update();
+  draw();
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>
